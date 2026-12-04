@@ -1,0 +1,3 @@
+- insert:
+    - id: sidebar-file-editor
+      name: 'dsh-sidebar-file-editor'

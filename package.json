@@ -1,0 +1,51 @@
+{
+  "name": "dsh-sidebar-file-editor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Edit workspace files directly in the DeepSeek Harness sidebar, with highlight.js syntax highlighting, line numbers, a VSCode-style context menu, and send-to-chat.",
+  "keywords": ["deepseek-harness", "dsh", "plugin", "bundle", "editor", "sidebar"],
+  "license": "MIT",
+  "author": "jeremiazhao",
+  "publishConfig": { "access": "public" },
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremiazhao/dsh-sidebar-file-editor.git"
+  },
+  "homepage": "https://github.com/jeremiazhao/dsh-sidebar-file-editor#readme",
+  "bugs": "https://github.com/jeremiazhao/dsh-sidebar-file-editor/issues",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
